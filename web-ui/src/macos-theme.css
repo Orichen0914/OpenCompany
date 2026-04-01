@@ -1,0 +1,113 @@
+/* ========================================
+   macOS Tahoe — Liquid Glass Design System
+   ======================================== */
+
+:root {
+  /* System Colors */
+  --lg-blue: #007AFF;
+  --lg-purple: #AF52DE;
+  --lg-pink: #FF2D55;
+  --lg-red: #FF3B30;
+  --lg-orange: #FF9500;
+  --lg-green: #28CD41;
+  --lg-teal: #59ADC4;
+  --lg-indigo: #5856D6;
+
+  /* Text on glass */
+  --lg-label: rgba(0, 0, 0, 0.82);
+  --lg-label-secondary: rgba(0, 0, 0, 0.48);
+  --lg-label-tertiary: rgba(0, 0, 0, 0.24);
+  --lg-label-on-accent: #FFFFFF;
+
+  /* Glass materials */
+  --lg-glass-bg: rgba(255, 255, 255, 0.42);
+  --lg-glass-bg-hover: rgba(255, 255, 255, 0.55);
+  --lg-glass-bg-thick: rgba(255, 255, 255, 0.62);
+  --lg-glass-bg-thin: rgba(255, 255, 255, 0.28);
+  --lg-glass-border: rgba(255, 255, 255, 0.65);
+  --lg-glass-border-subtle: rgba(255, 255, 255, 0.35);
+  --lg-glass-shadow: 0 2px 20px rgba(0, 0, 0, 0.08), 0 0.5px 0 rgba(255, 255, 255, 0.5) inset;
+  --lg-glass-shadow-elevated: 0 8px 40px rgba(0, 0, 0, 0.12), 0 0.5px 0 rgba(255, 255, 255, 0.6) inset;
+  --lg-glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -0.5px 0 rgba(0, 0, 0, 0.05);
+
+  /* Radii */
+  --lg-radius-sm: 8px;
+  --lg-radius-md: 12px;
+  --lg-radius-lg: 16px;
+  --lg-radius-xl: 22px;
+
+  /* Blur */
+  --lg-blur: blur(40px) saturate(200%);
+  --lg-blur-light: blur(20px) saturate(160%);
+  --lg-blur-heavy: blur(60px) saturate(220%);
+}
+
+/* ---- Global ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--lg-label);
+  overflow: hidden;
+}
+
+/* Background is now a WebGL shader canvas — see ShaderBackground.tsx */
+
+/* ---- Glass Material ---- */
+.lg-glass {
+  background: var(--lg-glass-bg);
+  backdrop-filter: var(--lg-blur);
+  -webkit-backdrop-filter: var(--lg-blur);
+  border: 1px solid var(--lg-glass-border);
+  box-shadow: var(--lg-glass-shadow), var(--lg-glass-specular);
+  border-radius: var(--lg-radius-md);
+}
+
+.lg-glass-thick {
+  background: var(--lg-glass-bg-thick);
+  backdrop-filter: var(--lg-blur-heavy);
+  -webkit-backdrop-filter: var(--lg-blur-heavy);
+  border: 1px solid var(--lg-glass-border);
+  box-shadow: var(--lg-glass-shadow-elevated), var(--lg-glass-specular);
+  border-radius: var(--lg-radius-md);
+}
+
+.lg-glass-thin {
+  background: var(--lg-glass-bg-thin);
+  backdrop-filter: var(--lg-blur-light);
+  -webkit-backdrop-filter: var(--lg-blur-light);
+  border: 1px solid var(--lg-glass-border-subtle);
+  box-shadow: var(--lg-glass-shadow);
+  border-radius: var(--lg-radius-md);
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.22);
+}
+
+::selection {
+  background: rgba(0, 122, 255, 0.25);
+}
